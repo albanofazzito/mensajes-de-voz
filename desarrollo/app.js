@@ -16,7 +16,7 @@
   const PROTOCOLO = 2;               // tiene que coincidir con PROTOCOLO_VOZ del complemento
   // Huella de la publicacion: "local" en el codigo fuente; publicar-grabador la reemplaza, igual que
   // la de index.html (ver scripts/huella-del-grabador.js).
-  const VERSION_DEL_GRABADOR = '3e7cc55e4650';
+  const VERSION_DEL_GRABADOR = '616b1111f835';
   const KBPS = 64;                   // MP3 mono: ~480 KB por minuto, muy buena calidad para voz
   const INTENTOS_POR_PEDIDO = 4;
   const PEDIDOS_EN_PARALELO = 3;
