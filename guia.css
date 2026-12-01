@@ -1,0 +1,183 @@
+/* Guia paso a paso (guia.html). Se carga despues de documentos.css y usa sus colores. Los esquemas
+   (.mock) dibujan las pantallas de Gmail, Apps Script y el grabador sin capturas: siguen el tema. */
+:root {
+  --azul-suave: #e8f0fe;
+  --verde-suave: #e6f4ea;
+  --verde: #188038;
+  --rojo: #d93025;
+  --gris-esquema: #dadce0;
+  --marca: #f9ab00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --azul-suave: #1c2b45;
+    --verde-suave: #183323;
+    --verde: #81c995;
+    --rojo: #f28b82;
+    --gris-esquema: #3c4043;
+    --marca: #fdd663;
+  }
+}
+
+main { max-width: 820px; }
+h2 { font-size: 22px; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--borde); scroll-margin-top: 16px; }
+h3 { font-size: 17px; margin: 24px 0 6px; font-weight: 500; color: var(--texto); scroll-margin-top: 16px; }
+h2 .numero { color: var(--primario); margin-right: 6px; }
+strong { color: var(--texto); }
+q { quotes: "«" "»" "“" "”"; }
+kbd { font: inherit; font-size: 13px; padding: 1px 6px; border: 1px solid var(--borde); border-bottom-width: 2px;
+  border-radius: 6px; background: var(--fondo); color: var(--texto); white-space: nowrap; }
+
+.sprites { display: none; }
+.ic { width: 1.2em; height: 1.2em; vertical-align: -0.25em; fill: currentColor; }
+
+/* Botones e iconos tal como aparecen en pantalla, dentro del texto. */
+.ui { display: inline-block; padding: 0 10px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie);
+  color: var(--primario); font-size: 0.92em; font-weight: 500; line-height: 1.7; white-space: nowrap; }
+.ui.lleno { background: var(--primario); border-color: var(--primario); color: var(--superficie); }
+.ui .ic { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
+
+/* Indice y resumen */
+.indice { columns: 2; column-gap: 32px; margin: 8px 0 0; padding-left: 0; list-style: none; }
+.indice li { break-inside: avoid; margin-top: 4px; }
+.rapido { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.rapido section { padding: 16px 18px; border: 1px solid var(--borde); border-radius: 16px; background: var(--fondo); }
+.rapido h3 { margin-top: 0; }
+.rapido ol { margin: 0; padding-left: 20px; }
+
+/* Pasos numerados */
+ol.pasos { list-style: none; counter-reset: paso; padding-left: 0; }
+ol.pasos > li { counter-increment: paso; position: relative; padding-left: 48px; margin-top: 22px; }
+ol.pasos > li::before { content: counter(paso); position: absolute; left: 0; top: -2px; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--primario); color: var(--superficie); font-weight: 500; text-align: center; line-height: 32px; }
+ol.pasos > li > strong:first-child { display: block; color: var(--texto); font-size: 17px; }
+
+/* Avisos */
+.nota, .ojo, .tip { margin: 14px 0; padding: 12px 16px; border-radius: 12px; color: var(--texto); }
+.nota { background: var(--azul-suave); }
+.ojo { background: var(--alerta-suave); }
+.tip { background: var(--verde-suave); }
+.nota p, .ojo p, .tip p, .nota li, .ojo li, .tip li { color: var(--texto); }
+.nota > :first-child, .ojo > :first-child, .tip > :first-child { margin-top: 0; }
+.nota > :last-child, .ojo > :last-child, .tip > :last-child { margin-bottom: 0; }
+
+/* Tablas largas: en el celular se desplazan dentro de su caja, no la pagina */
+.tabla { overflow-x: auto; margin: 12px 0; }
+.tabla table { min-width: 520px; }
+td:first-child { width: 42%; }
+td q { color: var(--texto); }
+
+/* Esquemas de pantallas */
+.mock { margin: 16px 0 20px; }
+.mock figcaption { margin-top: 8px; font-size: 14px; color: var(--texto-3); }
+.pantalla { border: 1px solid var(--borde); border-radius: 14px; background: var(--superficie); overflow: hidden;
+  font-size: 14px; color: var(--texto); line-height: 1.45; }
+.barra-sup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+.barra-sup .derecha { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.esqueleto { display: block; height: 9px; margin: 9px 0; border-radius: 5px; background: var(--gris-esquema); }
+.esqueleto.corta { width: 45%; }
+.esqueleto.media { width: 70%; }
+.punto-gris { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--gris-esquema); }
+.marcado { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border-radius: 50%; color: var(--primario); outline: 3px solid var(--marca); outline-offset: 1px; background: var(--azul-suave); }
+.marcado .ic { width: 20px; height: 20px; vertical-align: 0; }
+.gris { color: var(--texto-3); }
+
+/* Gmail con su barra lateral derecha */
+.gmail .cuerpo { display: grid; grid-template-columns: 1fr 56px; min-height: 230px; }
+.gmail .contenido { padding: 10px 16px; }
+.gmail .lateral { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0;
+  border-left: 1px solid var(--borde); background: var(--fondo); }
+.gmail .lateral hr { width: 24px; margin: 0; border: 0; border-top: 1px solid var(--borde); }
+.gmail .lateral .abajo { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 14px; color: var(--texto-2); }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Capturas de Apps Script (claras tambien en el tema oscuro, como se ven en pantalla) */
+.captura img { display: block; max-width: 100%; height: auto; border: 1px solid var(--borde); border-radius: 12px;
+  background: #fff; }
+
+/* Ventana de respuesta de Gmail */
+.redactar .fila { padding: 7px 14px; border-bottom: 1px solid var(--borde); }
+.redactar .texto { padding: 10px 14px 4px; min-height: 92px; }
+.redactar .cursor { display: inline-block; width: 2px; height: 18px; vertical-align: -3px; background: var(--texto); }
+.redactar .recorte { display: inline-block; margin: 8px 0; padding: 0 8px; border-radius: 6px; background: var(--gris-esquema);
+  font-weight: 700; letter-spacing: 1px; }
+.redactar .herramientas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--borde); }
+
+/* Grabador */
+.grabador { padding: 16px; text-align: center; }
+.grabador .titulo { font-weight: 500; }
+.grabador .reloj { font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+.ondas { display: flex; justify-content: center; align-items: center; gap: 3px; height: 34px; margin: 6px 0 10px; }
+.ondas i { display: block; width: 4px; border-radius: 2px; background: var(--primario); }
+.ondas i:nth-child(1) { height: 8px; } .ondas i:nth-child(2) { height: 18px; } .ondas i:nth-child(3) { height: 28px; }
+.ondas i:nth-child(4) { height: 14px; } .ondas i:nth-child(5) { height: 24px; } .ondas i:nth-child(6) { height: 32px; }
+.ondas i:nth-child(7) { height: 16px; } .ondas i:nth-child(8) { height: 22px; } .ondas i:nth-child(9) { height: 10px; }
+.controles { display: flex; justify-content: center; gap: 28px; align-items: flex-end; }
+.control { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--texto-2); }
+.redondo { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gris-esquema); color: var(--texto); }
+.redondo .ic { width: 22px; height: 22px; vertical-align: 0; }
+.redondo.grande { width: 60px; height: 60px; background: var(--rojo); color: #fff; }
+.redondo.grande .ic { width: 28px; height: 28px; }
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.reproductor { display: flex; align-items: center; gap: 10px; max-width: 360px; margin: 10px auto 4px; padding: 6px 12px;
+  border-radius: 999px; background: var(--fondo); }
+.reproductor .esqueleto { flex: 1; margin: 0; }
+.parte-lista { display: flex; align-items: center; gap: 10px; max-width: 420px; margin: 6px auto; padding: 6px 10px;
+  border: 1px solid var(--borde); border-radius: 10px; text-align: left; }
+.parte-lista .texto { flex: 1; }
+
+/* Tarjeta del panel */
+.tarjeta-panel { max-width: 360px; }
+.tarjeta-panel .encabezado { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--borde); }
+.tarjeta-panel .avatar { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--azul-suave); color: var(--primario); }
+.tarjeta-panel .seccion { padding: 10px 14px; border-bottom: 1px solid var(--borde); }
+.tarjeta-panel .seccion:last-child { border-bottom: 0; }
+.tarjeta-panel .chico { font-size: 12px; color: var(--texto-3); }
+.tarjeta-panel .cabecera { font-size: 13px; font-weight: 500; color: var(--texto-3); margin-bottom: 4px; }
+.tarjeta-panel .botones { justify-content: flex-start; }
+.interruptor { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.interruptor .palanca { flex: none; width: 34px; height: 18px; border-radius: 9px; background: var(--primario); position: relative; }
+.interruptor .palanca::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--superficie); }
+.opcion { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.radio { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--texto-3); }
+.radio.si { border-color: var(--primario); box-shadow: inset 0 0 0 3px var(--superficie); background: var(--primario); }
+
+/* Correo que llega */
+.correo { padding: 14px 16px; font-family: Arial, Helvetica, sans-serif; }
+.correo .bloque { margin: 12px 0; padding: 10px 14px; border-left: 4px solid #0b57d0; border-radius: 4px; background: #f6f8fc; color: #1f1f1f; }
+.correo .bloque b.titulo { color: #0b57d0; }
+.correo .bloque .enlace { color: #0b57d0; text-decoration: underline; font-size: 12px; }
+.correo .bloque .trans { color: #444746; margin-top: 4px; }
+.correo .pie { font-size: 12px; color: var(--texto-3); }
+
+/* Comparacion de los dos caminos */
+.comparar td:first-child { width: 30%; color: var(--texto); font-weight: 500; }
+.comparar td { width: 35%; }
+
+@media (max-width: 600px) {
+  .indice { columns: 1; }
+  .rapido { grid-template-columns: 1fr; }
+  ol.pasos > li { padding-left: 42px; }
+  .controles { gap: 18px; }
+  /* Las tablas de dos columnas se apilan: arriba lo que pasa, abajo que hacer. Las comparaciones,
+     de tres columnas, se desplazan de costado dentro de su caja. */
+  .tabla table:not(.comparar) { min-width: 0; }
+  .tabla table:not(.comparar) tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+  .tabla table:not(.comparar) tr:first-child { display: none; }
+  .tabla table:not(.comparar) td { display: block; width: auto; padding: 2px 0; border-bottom: 0; }
+  .tabla table:not(.comparar) td:first-child { color: var(--texto); font-weight: 500; }
+}
+
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  main { max-width: none; margin: 0; padding: 0; border-radius: 0; }
+  h2 { break-after: avoid; }
+  .mock, .nota, .ojo, .tip, tr, .rapido section { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10pt; color: #5f6368; word-break: break-all; }
+  .boton { color: #0b57d0; background: none; border: 1px solid #0b57d0; }
+}

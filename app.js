@@ -16,7 +16,7 @@
   const PROTOCOLO = 2;               // tiene que coincidir con PROTOCOLO_VOZ del complemento
   // Huella de la publicacion: "local" en el codigo fuente; publicar-grabador la reemplaza, igual que
   // la de index.html (ver scripts/huella-del-grabador.js).
-  const VERSION_DEL_GRABADOR = 'd4678aa9bd22';
+  const VERSION_DEL_GRABADOR = '3398c187c759';
   const KBPS = 64;                   // MP3 mono: ~480 KB por minuto, muy buena calidad para voz
   const INTENTOS_POR_PEDIDO = 4;
   const PEDIDOS_EN_PARALELO = 3;
@@ -669,6 +669,34 @@
       descargar.download = `Mensaje de voz ${fechaLocal()}.mp3`;
     }
     mostrarPanel('revisando');
+    reservarDeAntemano();
+  }
+
+  /**
+   * Cada pedido al servicio tarda cerca de un segundo y medio: el numero de la proxima parte se
+   * reserva mientras se escucha la grabacion, y no al guardar. Si se vuelve a grabar, la misma
+   * reserva sirve para la grabacion siguiente (no se gastan reservas de mas).
+   */
+  function reservarDeAntemano() {
+    if (estado.prueba || estado.reserva || estado.partes.length >= estado.partesMaximas) return;
+    const reserva = llamar({ accion: 'reservarParte', token: estado.token, ventana: estado.ventana })
+      .then((respuesta) => respuesta.parte);
+    reserva.catch(() => {});  // Si falla, se vuelve a pedir al guardar.
+    estado.reserva = reserva;
+  }
+
+  /** El numero reservado de antemano o, si no hay o fallo, uno nuevo. */
+  async function tomarReserva() {
+    const reserva = estado.reserva;
+    estado.reserva = null;
+    if (reserva) {
+      try {
+        return await reserva;
+      } catch (error) {
+        // Por ejemplo, se corto la conexion mientras se escuchaba: se pide de nuevo.
+      }
+    }
+    return (await llamar({ accion: 'reservarParte', token: estado.token, ventana: estado.ventana })).parte;
   }
 
   function liberarAudio() {
@@ -709,17 +737,19 @@
     mostrarPanel('subiendo');
     let parte;
     try {
-      parte = await subirParte(audio, mostrarProgreso);
+      parte = await subirParte(audio, mostrarProgreso, terminar);
     } catch (error) {
       mostrarErrorAlGuardar(error, () => guardarAudio(terminar));
       return;
     } finally {
       estado.ocupado = false;
     }
+    const yaTerminado = parte.terminado === true;
+    delete parte.terminado;
     liberarAudio();
     estado.partes.push(parte);
     seguirTranscripcion(parte);
-    if (terminar) terminarMensaje();
+    if (terminar) terminarMensaje(yaTerminado);
     else prepararInicio();
   }
 
@@ -749,9 +779,10 @@
 
   /**
    * Sube la grabacion como una parte del mensaje: reserva un numero, parte el MP3 en fragmentos
-   * base64, los sube en paralelo y confirma con "finalizar". Un reintento usa el mismo numero.
+   * base64, los sube en paralelo y confirma con "finalizar". Un reintento usa el mismo numero. Con
+   * terminar (y si el servicio lo admite), "finalizar" tambien termina el mensaje: un pedido menos.
    */
-  async function subirParte(audio, alProgresar) {
+  async function subirParte(audio, alProgresar, terminar) {
     const servicio = estado.servidor;
     const usados = estado.partes.reduce((suma, parte) => suma + parte.bytes, 0);
     if (audio.blob.size > servicio.bytesMaximos - usados) {
@@ -759,9 +790,7 @@
       error.codigo = 'AUDIO_DEMASIADO_GRANDE';
       throw error;
     }
-    if (audio.parte === null) {
-      audio.parte = (await llamar({ accion: 'reservarParte', token: estado.token, ventana: estado.ventana })).parte;
-    }
+    if (audio.parte === null) audio.parte = await tomarReserva();
     const parte = audio.parte;
     const base64 = await blobABase64(audio.blob);
     const fragmentos = [];
@@ -785,10 +814,14 @@
     });
 
     const duracion = Math.round(audio.duracion * 10) / 10;
+    const conTerminar = !!terminar && !!(servicio && servicio.finalizarYTerminar);
+    let terminado = false;
     for (let vuelta = 0; ; vuelta++) {
       try {
-        await llamar({ accion: 'finalizar', token: estado.token, ventana: estado.ventana, parte, total,
-          tipo: 'audio/mpeg', duracion, fecha: fechaLocal(), cortes: audio.cortes });
+        const final = await llamar(Object.assign({ accion: 'finalizar', token: estado.token, ventana: estado.ventana,
+          parte, total, tipo: 'audio/mpeg', duracion, fecha: fechaLocal(), cortes: audio.cortes },
+        conTerminar ? { terminar: true } : {}));
+        terminado = conTerminar && final.terminado === true;
         break;
       } catch (error) {
         // La cache puede descartar algun fragmento: se vuelven a subir solo esos.
@@ -798,7 +831,7 @@
       }
     }
     alProgresar(1);
-    return { n: parte, duracion, bytes: audio.blob.size, transcripcion: { estado: 'ninguna' } };
+    return { n: parte, duracion, bytes: audio.blob.size, transcripcion: { estado: 'ninguna' }, terminado };
   }
 
   function mostrarProgreso(fraccion) {
@@ -984,29 +1017,34 @@
     if (tarjeta.dataset.panel === 'transcribiendo' && !estado.partes.some(pendiente)) mostrarTerminado(false);
   }
 
-  /** Cierra el mensaje: desde ahora el panel de Gmail lo muestra listo para usar. */
-  async function terminarMensaje() {
+  /**
+   * Cierra el mensaje: desde ahora el panel de Gmail lo muestra listo para usar.
+   * @param {boolean} yaTerminado "finalizar" ya lo termino (true estricto: los botones pasan el evento).
+   */
+  async function terminarMensaje(yaTerminado) {
     if (estado.ocupado || !estado.partes.length) return;
-    estado.ocupado = true;
-    if (tarjeta.dataset.panel !== 'subiendo') {
-      $('textoCargando').textContent = 'Guardando el mensaje…';
-      mostrarPanel('cargando');
-    }
-    try {
-      await llamar({ accion: 'terminar', token: estado.token, ventana: estado.ventana });
-    } catch (error) {
-      if (mostrarErrorDeSesion(error)) return;
-      mostrarError({
-        titulo: 'No se pudo terminar el mensaje',
-        detalle: error.temporal ? 'Parece un problema de conexión. Lo que grabaste está guardado: volvé a ' +
-          'intentarlo.' : error.message,
-        tecnico: descripcionTecnica(error),
-        principal: { texto: 'Reintentar', accion: terminarMensaje },
-        secundario: { texto: 'Volver', accion: () => prepararInicio() }
-      });
-      return;
-    } finally {
-      estado.ocupado = false;
+    if (yaTerminado !== true) {
+      estado.ocupado = true;
+      if (tarjeta.dataset.panel !== 'subiendo') {
+        $('textoCargando').textContent = 'Guardando el mensaje…';
+        mostrarPanel('cargando');
+      }
+      try {
+        await llamar({ accion: 'terminar', token: estado.token, ventana: estado.ventana });
+      } catch (error) {
+        if (mostrarErrorDeSesion(error)) return;
+        mostrarError({
+          titulo: 'No se pudo terminar el mensaje',
+          detalle: error.temporal ? 'Parece un problema de conexión. Lo que grabaste está guardado: volvé a ' +
+            'intentarlo.' : error.message,
+          tecnico: descripcionTecnica(error),
+          principal: { texto: 'Reintentar', accion: terminarMensaje },
+          secundario: { texto: 'Volver', accion: () => prepararInicio() }
+        });
+        return;
+      } finally {
+        estado.ocupado = false;
+      }
     }
     // El enlace guardado se conserva: si se recarga la ventana, el servicio responde que ya se usó.
     estado.terminado = true;

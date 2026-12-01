@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Cómo instalar y usar Mensajes de voz en Gmail, paso a paso: grabar, responder, enviar por Drive y resolver problemas.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Guía paso a paso · Mensajes de voz</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="documentos.css">
+  <link rel="stylesheet" href="guia.css">
+</head>
+<body>
+<svg class="sprites" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5.3-3a.75.75 0 0 1 1.5 0A6.8 6.8 0 0 1 12.75 17.7V20h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5v-2.3A6.8 6.8 0 0 1 5.2 11a.75.75 0 0 1 1.5 0 5.3 5.3 0 0 0 10.6 0Z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.7L9.5 4.74A1 1 0 0 0 8 5.6Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 5.3 12 10.9l5.6-5.6a.8.8 0 1 1 1.1 1.1L13.1 12l5.6 5.6a.8.8 0 1 1-1.1 1.1L12 13.1l-5.6 5.6a.8.8 0 1 1-1.1-1.1l5.6-5.6-5.6-5.6a.8.8 0 1 1 1.1-1.1Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 3.5h6a1 1 0 0 1 1 1V5h3.5a.75.75 0 0 1 0 1.5h-.8l-.9 12.1A2.5 2.5 0 0 1 15.3 21H8.7a2.5 2.5 0 0 1-2.5-2.4L5.3 6.5h-.8a.75.75 0 0 1 0-1.5H8v-.5a1 1 0 0 1 1-1Zm-2.2 3 .9 11.99c.03.55.47 1.01 1 1.01h6.6c.53 0 .97-.46 1-1.01l.9-11.99H6.8Zm3.2 2.25a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-1.5 0V9.5a.75.75 0 0 1 .75-.75Zm4 0a.75.75 0 0 1 .75.75v6.5a.75.75 0 0 1-1.5 0V9.5a.75.75 0 0 1 .75-.75Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="11" y="10.4" width="2" height="6.6" rx="1"/><circle cx="12" cy="7.7" r="1.25"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="7.5" width="11" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5 16.5V5.5a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 8.5V5L3.5 11.5 10 18v-3.6c4.6 0 7.8 1.4 10.2 4.6-.9-4.6-3.7-9.2-10.2-10.5Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.6 16.2 5.4 12a.9.9 0 1 0-1.3 1.3l4.8 4.8a1 1 0 0 0 1.4 0L20 8.4a.9.9 0 1 0-1.3-1.3Z"/></symbol>
+</svg>
+<main>
+  <header><img src="favicon.svg" alt=""><p>Mensajes de voz para Gmail</p></header>
+  <h1>Guía paso a paso</h1>
+  <p class="actualizado">Para la versión 1.3 · Actualizada el 1 de diciembre de 2026</p>
+  <p><strong>Mensajes de voz</strong> es un complemento de Gmail: grabás un audio desde Gmail y lo mandás en un
+  correo, como archivo adjunto o como enlace de Drive. El audio se transcribe y se resume solo, y ese texto
+  va en el mismo correo. Nunca se envía nada solo: siempre te deja un borrador para que lo revises y toques
+  <span class="ui lleno">Enviar</span> vos.</p>
+  <p>Esta guía explica todo desde cero: cómo instalarlo, cada botón que vas a ver y qué hacer si algo sale
+  mal. No hace falta saber nada técnico. Si tenés apuro, leé el resumen de abajo y volvé al resto cuando lo
+  necesites.</p>
+
+  <nav aria-label="Contenido">
+    <ul class="indice">
+      <li><a href="#resumen">En 30 segundos</a></li>
+      <li>1. <a href="#antes">Antes de empezar</a></li>
+      <li>2. <a href="#instalar">Instalarlo (una sola vez)</a></li>
+      <li>3. <a href="#primera-vez">La primera grabación: dos permisos</a></li>
+      <li>4. <a href="#grabador">El grabador, botón por botón</a></li>
+      <li>5. <a href="#caminos">Dos caminos para mandar el audio</a></li>
+      <li>6. <a href="#panel">Camino A: desde el panel de la derecha</a></li>
+      <li>7. <a href="#ventana">Camino B: desde la ventana de respuesta</a></li>
+      <li>8. <a href="#drive">Adjunto o enlace de Drive</a></li>
+      <li>9. <a href="#transcripcion">Transcripción y resumen</a></li>
+      <li>10. <a href="#revisar">Antes de enviar: revisar y editar</a></li>
+      <li>11. <a href="#probar">Probar el micrófono sin enviar nada</a></li>
+      <li>12. <a href="#actualizar">Actualizar y desinstalar</a></li>
+      <li>13. <a href="#problemas">Si algo no funciona</a></li>
+      <li>14. <a href="#preguntas">Preguntas frecuentes</a></li>
+      <li>15. <a href="#palabras">Palabras que aparecen en la guía</a></li>
+      <li>16. <a href="#ayuda">Pedir ayuda</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================ -->
+  <h2 id="resumen">En 30 segundos</h2>
+  <div class="rapido">
+    <section>
+      <h3>Instalarlo (una vez, unos 5 minutos)</h3>
+      <ol>
+        <li>Abrí <a href="#instalar">el enlace del complemento</a> con tu cuenta.</li>
+        <li>Tocá la <strong>«i»</strong> de la izquierda y después <strong>Hacer una copia</strong>.</li>
+        <li>En tu copia: <strong>Implementar</strong> › <strong>Implementaciones de prueba</strong> ›
+          <strong>Instalar</strong> › <strong>Listo</strong>.</li>
+        <li>Recargá Gmail, tocá el <strong>micrófono</strong> de la barra derecha y autorizalo.</li>
+      </ol>
+    </section>
+    <section>
+      <h3>Mandar un audio</h3>
+      <ol>
+        <li>Abrí el correo y tocá el <strong>micrófono</strong> de la barra derecha.</li>
+        <li><strong>Grabar audio</strong> › botón rojo › hablá › <strong>Terminar</strong>.</li>
+        <li>Escuchalo y tocá <strong>Listo</strong>. La ventana se cierra sola.</li>
+        <li>En el panel, tocá <strong>Responder</strong>, revisá el borrador y tocá <strong>Enviar</strong>.</li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="antes"><span class="numero">1.</span>Antes de empezar</h2>
+  <p>Fijate que tengas todo esto:</p>
+  <ul>
+    <li><strong>Una computadora</strong> con Gmail abierto en el navegador. Funciona con <strong>Chrome, Edge,
+      Firefox o Safari</strong> actualizados. Está pensado para la computadora: en el celular no está probado.</li>
+    <li><strong>Un micrófono</strong>: el de la notebook, el de unos auriculares o uno USB.</li>
+    <li><strong>Una cuenta habilitada</strong>: cualquier cuenta <strong>@fi.uba.ar</strong> ya puede usarlo. Para
+      una cuenta de Gmail común (@gmail.com) hay que pedir que la habiliten: escribí a
+      <a href="mailto:afazzito@fi.uba.ar">afazzito@fi.uba.ar</a> con la dirección exacta.</li>
+    <li><strong>Unos 5 minutos</strong> para instalarlo. Se hace una sola vez.</li>
+  </ul>
+  <div class="ojo">
+    <p><strong>¿Tenés más de una cuenta de Google abierta en el navegador?</strong> (por ejemplo, la personal y la
+    de FIUBA). Es la causa más común de problemas al instalar. Hacé la instalación en una <strong>ventana de
+    incógnito</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> en Chrome y Edge;
+    <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> en Firefox) y entrá ahí solo con la cuenta con la que lo
+    vas a usar. Cuando termines, cerrá la ventana de incógnito: el complemento queda instalado en esa cuenta y
+    lo vas a ver en tu Gmail de siempre.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="instalar"><span class="numero">2.</span>Instalarlo (una sola vez)</h2>
+  <p>Vas a hacer tu propia copia del complemento y a instalarla en tu Gmail. Parece mucho, pero son clics:
+  seguí los pasos en orden.</p>
+
+  <ol class="pasos">
+    <li><strong>Abrí el complemento</strong>
+      <p><a class="boton" href="https://script.google.com/home/projects/1TDUZ-k9ASpORGTMvih9Znui1D3KhTLOQFmfnXwe8NHHOiM5HdzImOXAn">Abrir Mensajes de voz</a></p>
+      <p>Se abre la página del complemento en <strong>Apps Script</strong>, la herramienta de Google donde está
+      guardado. Si te pide iniciar sesión, entrá con la cuenta con la que lo vas a usar.</p>
+      <div class="nota"><p><strong>Si dice que necesitás acceso o permiso:</strong> estás con otra cuenta. Mirá
+      arriba a la derecha qué cuenta está activa y cambiala (o usá la ventana de incógnito del punto anterior).
+      No hace falta pedir acceso.</p></div>
+    </li>
+
+    <li><strong>Tocá la «i» de la barra de la izquierda</strong>
+      <p>Es el primer ícono de la barra angosta de la izquierda, una <strong>«i» dentro de un círculo</strong>
+      <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>. Si pasás el mouse por encima dice
+      <strong>Información general</strong> (en inglés, <em>Overview</em>). Se abre la página <strong>«Datos del
+      proyecto»</strong>. No toques el código <svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>: no
+      hace falta.</p>
+      <figure class="mock captura">
+        <img src="guia/paso-2-informacion-general.png" width="986" height="320"
+          alt="La página Datos del proyecto en Apps Script. Arriba a la izquierda, marcado, el ícono de la i dentro de un círculo. Debajo, el propietario, la fecha y Tu función: Lector.">
+        <figcaption>La «i», marcada, y la página que abre. Que diga <strong>Tu función: Lector</strong> es normal:
+        no hace falta pedir más permisos.</figcaption>
+      </figure>
+    </li>
+
+    <li><strong>Tocá «Hacer una copia»</strong>
+      <p>Arriba a la derecha de esa misma página hay tres íconos sin texto. El primero, el de <strong>dos hojas
+      superpuestas</strong> <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>, es <strong>Hacer una
+      copia</strong> (<em>Make a copy</em>): lo dice si le pasás el mouse por encima. Tocalo. La estrella y el
+      tacho no hacen falta.</p>
+      <figure class="mock captura">
+        <img src="guia/paso-3-hacer-una-copia.png" width="385" height="125"
+          alt="Los tres íconos de arriba a la derecha: dos hojas superpuestas (marcado), una estrella y un tacho gris.">
+        <figcaption>«Hacer una copia», marcado, arriba a la derecha de «Datos del proyecto».</figcaption>
+      </figure>
+      <p>Se abre tu copia: arriba dice <strong>«Copia de Mensajes de voz»</strong>. Esa copia es tuya, queda
+      guardada en tu cuenta y es la que vas a instalar.</p>
+    </li>
+
+    <li><strong>En tu copia, tocá «Implementar» › «Implementaciones de prueba»</strong>
+      <p>Revisá que arriba diga <strong>«Copia de Mensajes de voz»</strong>: tiene que ser tu copia, no el
+      original. Arriba a la derecha está el botón azul <span class="ui lleno">Implementar ▾</span> (en inglés,
+      <em>Deploy</em>). Tocalo y elegí <strong>Implementaciones de prueba</strong> (<em>Test deployments</em>).</p>
+      <figure class="mock captura">
+        <img src="guia/paso-4-implementaciones-de-prueba.png" width="390" height="268"
+          alt="El botón azul Implementar, marcado, con su menú abierto: Nueva implementación, Gestionar implementaciones e Implementaciones de prueba, esta última marcada.">
+        <figcaption>El botón <strong>Implementar</strong> y su menú. Elegí la tercera opción,
+        <strong>Implementaciones de prueba</strong>.</figcaption>
+      </figure>
+    </li>
+
+    <li><strong>Tocá «Instalar» y después «Listo»</strong>
+      <p>Se abre una ventana. Junto a <strong>«Aplicación: Gmail»</strong> tocá
+      <span class="ui">Instalar</span>. Después tocá <span class="ui">Listo</span> para cerrar la ventana. Ya
+      podés cerrar Apps Script.</p>
+    </li>
+
+    <li><strong>Abrí Gmail y buscá el micrófono a la derecha</strong>
+      <p>Abrí Gmail o, si ya estaba abierto, <strong>recargalo</strong> (tecla <kbd>F5</kbd>). A la derecha de la
+      pantalla hay una barra angosta con íconos (Calendar, Keep, Tasks, Contactos). Debajo de esos aparece el
+      ícono del <strong>micrófono</strong> <svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>: es
+      Mensajes de voz.</p>
+      <figure class="mock">
+        <div class="pantalla gmail" aria-hidden="true">
+          <div class="barra-sup"><strong>Gmail</strong> <span class="gris">Buscar en el correo</span></div>
+          <div class="cuerpo">
+            <div class="contenido">
+              <span class="esqueleto media"></span><span class="esqueleto"></span><span class="esqueleto"></span>
+              <span class="esqueleto corta"></span><span class="esqueleto media"></span><span class="esqueleto"></span>
+            </div>
+            <div class="lateral">
+              <span class="punto-gris"></span><span class="punto-gris"></span><span class="punto-gris"></span><span class="punto-gris"></span>
+              <hr>
+              <span class="marcado"><svg class="ic"><use href="#i-mic"/></svg></span>
+              <div class="abajo"><span class="gris"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Esquema de Gmail. El micrófono resaltado es Mensajes de voz. Si no ves la barra de la derecha,
+        está oculta: tocá la flechita <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg> de abajo a
+        la derecha (<strong>Mostrar panel lateral</strong>).</figcaption>
+      </figure>
+    </li>
+
+    <li><strong>Autorizalo (solo la primera vez)</strong>
+      <p>Tocá el micrófono. Se abre un panel que pide permiso: tocá <span class="ui lleno">Autorizar acceso</span>.
+      Se abre una ventanita de Google:</p>
+      <ol>
+        <li>Elegí tu cuenta (la misma con la que hiciste la copia).</li>
+        <li>Si aparece <strong>«Google no verificó esta app»</strong>, es normal: la app es tu propia copia y
+          Google no revisa las copias personales. Tocá <strong>Configuración avanzada</strong> (abajo a la
+          izquierda) y después <strong>Ir a Copia de Mensajes de voz (no seguro)</strong>.</li>
+        <li>Aparece la lista de permisos. <strong>Tildá «Seleccionar todo»</strong>, para que queden marcados
+          todos, y tocá <strong>Continuar</strong>.</li>
+      </ol>
+      <p>La ventanita se cierra y el panel muestra <strong>«Grabá y enviá audios por correo»</strong> con el
+      botón <span class="ui lleno">Grabar audio</span>. <strong>Listo: ya está instalado.</strong></p>
+      <div class="nota">
+        <p><strong>Para qué es cada permiso.</strong> Ninguno le deja leer tus correos ni enviar nada por su cuenta.</p>
+        <div class="tabla"><table>
+          <tr><th>Lo que dice Google</th><th>Para qué lo usa</th></tr>
+          <tr><td>Ver tu dirección de correo y asociarte con tu información personal</td><td>Comprobar que tu cuenta puede usar el complemento.</td></tr>
+          <tr><td>Funcionar como complemento de Gmail y ver el remitente y el asunto del correo abierto</td><td>Mostrar en el panel a quién le vas a responder.</td></tr>
+          <tr><td>Administrar borradores</td><td>Crear el borrador con tu audio. El correo lo enviás vos.</td></tr>
+          <tr><td>Conectarse a un servicio externo</td><td>Llevar el audio al servicio que lo transcribe.</td></tr>
+          <tr><td>Ver, editar, crear y borrar solo los archivos de Google Drive que usás con esta app</td><td>Guardar los audios en tu Drive, si elegís «Enlace de Drive». No ve ningún otro archivo tuyo.</td></tr>
+        </table></div>
+        <p>Si te salteás el de Drive, el complemento funciona igual con archivos adjuntos; más adelante te
+        ofrece darlo con un botón (ver <a href="#drive">Adjunto o enlace de Drive</a>).</p>
+      </div>
+    </li>
+  </ol>
+  <div class="ojo"><p><strong>No cambies nada del código de tu copia.</strong> No hace falta y, si lo tocás, puede
+  dejar de funcionar. Tampoco la borres: es lo que tenés instalado.</p></div>
+
+  <!-- ============================================================ -->
+  <h2 id="primera-vez"><span class="numero">3.</span>La primera grabación: dos permisos del navegador</h2>
+  <p>Al tocar <span class="ui lleno">Grabar audio</span> por primera vez, el navegador te pregunta dos cosas. Se
+  contestan una sola vez.</p>
+  <h3>Ventanas emergentes</h3>
+  <p>El grabador se abre en una <strong>ventanita aparte</strong>. Si no se abre nada, el navegador la bloqueó: en
+  la barra de direcciones, a la derecha, aparece un ícono de ventana tachada. Tocalo, elegí <strong>Permitir
+  siempre ventanas emergentes de mail.google.com</strong>, tocá <strong>Listo</strong> y volvé a tocar
+  <span class="ui lleno">Grabar audio</span>.</p>
+  <h3>Micrófono</h3>
+  <p>En la ventana del grabador, el navegador pregunta si la página puede usar el micrófono. La dirección que
+  muestra empieza con <strong>albanofazzito.github.io</strong>: es la del grabador, es normal. Elegí
+  <strong>Permitir mientras visitás el sitio</strong> (o <strong>Permitir</strong>), así no te lo vuelve a
+  preguntar.</p>
+  <div class="nota"><p>Si tocaste <strong>No permitir</strong> sin querer, no pasa nada: el grabador te muestra
+  cómo habilitarlo (ver <a href="#p-grabar">problemas al grabar</a>). Cuando lo permitís, sigue solo.</p></div>
+
+  <!-- ============================================================ -->
+  <h2 id="grabador"><span class="numero">4.</span>El grabador, botón por botón</h2>
+  <p>El grabador es la ventanita que se abre con <span class="ui lleno">Grabar audio</span>. Es igual
+  arranques desde el panel de la derecha o desde la ventana de respuesta.</p>
+
+  <h3>4.1 Para empezar</h3>
+  <p>Dice <strong>«Tocá el micrófono para empezar»</strong> y abajo cuánto podés grabar. Tocá el
+  <strong>botón redondo con el micrófono</strong> y empezá a hablar.</p>
+  <p>Si tenés más de un micrófono (por ejemplo, el de la notebook y el de unos auriculares), aparece una lista
+  <strong>Micrófono</strong> para elegir cuál usar. Se acuerda de tu elección para la próxima.</p>
+
+  <h3>4.2 Mientras grabás</h3>
+  <figure class="mock">
+    <div class="pantalla grabador" aria-hidden="true">
+      <div class="titulo"><span class="gris">●</span> Grabando</div>
+      <p class="reloj">0:42</p>
+      <div class="gris">de 10:00</div>
+      <div class="ondas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="controles">
+        <div class="control"><span class="redondo"><svg class="ic"><use href="#i-close"/></svg></span>Cancelar</div>
+        <div class="control"><span class="redondo grande"><svg class="ic"><use href="#i-stop"/></svg></span>Terminar</div>
+        <div class="control"><span class="redondo"><svg class="ic"><use href="#i-pause"/></svg></span>Pausar</div>
+      </div>
+    </div>
+    <figcaption>Esquema del grabador mientras grabás.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>El reloj</strong> muestra cuánto llevás grabado y, abajo, el máximo.</li>
+    <li><strong>Las barritas</strong> se mueven con tu voz. Si no se mueven, el micrófono no te está
+      escuchando. Después de 5 segundos sin sonido aparece <q>No se escucha nada. Revisá que el micrófono no
+      esté silenciado.</q></li>
+    <li><strong>Pausar / Seguir</strong>: frena y retoma. Lo que pasa durante la pausa no se graba.</li>
+    <li><strong>Terminar</strong> (el botón rojo cuadrado): termina la grabación para escucharla.</li>
+    <li><strong>Cancelar</strong> (la cruz): tira esta grabación y vuelve al principio.</li>
+  </ul>
+  <p>Al llegar al máximo, la grabación termina sola.</p>
+
+  <h3>4.3 Escuchá y decidí</h3>
+  <p>Al terminar dice <strong>«Escuchá cómo quedó»</strong>, con un reproductor <svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>
+  y la duración. Escuchalo y elegí uno de estos botones:</p>
+  <figure class="mock">
+    <div class="pantalla grabador" aria-hidden="true">
+      <div class="titulo">Escuchá cómo quedó</div>
+      <div class="reproductor"><svg class="ic"><use href="#i-play"/></svg><span class="esqueleto"></span><span class="gris">0:42</span></div>
+      <div class="gris">0:42 · MP3 · 330 KB</div>
+      <div class="botones"><span class="ui">Volver a grabar</span><span class="ui">Otra parte</span><span class="ui lleno">Listo</span></div>
+    </div>
+    <figcaption>Esquema de la pantalla para escuchar la grabación.</figcaption>
+  </figure>
+  <div class="tabla"><table>
+    <tr><th>Botón</th><th>Qué hace</th></tr>
+    <tr><td><span class="ui">Volver a grabar</span></td><td>Tira esta grabación y empezás de nuevo.</td></tr>
+    <tr><td><span class="ui">Otra parte</span></td><td>Guarda esta grabación como una parte del mensaje y te deja grabar otra. Sirve para separar temas: cada parte va con su propio resumen.</td></tr>
+    <tr><td><span class="ui lleno">Listo</span></td><td>Guarda esta grabación y termina el mensaje. Es el botón final.</td></tr>
+  </table></div>
+
+  <h3>4.4 Mensajes en varias partes</h3>
+  <p>Con <span class="ui">Otra parte</span> podés armar un mensaje de hasta <strong>5 partes</strong> (por
+  ejemplo: parte 1, la consulta de Ana; parte 2, la fecha del examen). Las partes que ya guardaste aparecen en
+  una lista, cada una con su duración y, cuando está lista, su resumen.</p>
+  <figure class="mock">
+    <div class="pantalla grabador" aria-hidden="true">
+      <div class="parte-lista"><strong>1</strong><span class="texto">0:42 · <span class="gris">Resumen: pide cambiar la fecha del parcial…</span></span><svg class="ic"><use href="#i-trash"/></svg></div>
+      <div class="parte-lista"><strong>2</strong><span class="texto">1:05 · <span class="gris">Transcribiendo…</span></span><svg class="ic"><use href="#i-trash"/></svg></div>
+      <p>Tocá el micrófono para grabar la parte 3</p>
+      <div class="botones"><span class="ui lleno">Listo, volver a Gmail</span></div>
+    </div>
+    <figcaption>Esquema de la lista de partes, con el tacho de cada una.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Para borrar una parte</strong>, tocá el <strong>tacho</strong> <svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>
+      que tiene al lado. El tacho se convierte en <span class="ui">Eliminar</span>: tocalo dentro de los 4
+      segundos para confirmar. Si no, vuelve a ser un tacho y no se borra nada.</li>
+    <li><strong>Para terminar sin grabar otra parte</strong>, tocá <span class="ui lleno">Listo, volver a
+      Gmail</span>.</li>
+  </ul>
+
+  <h3>4.5 Después de «Listo»</h3>
+  <ol>
+    <li><strong>«Guardando el audio…»</strong> con una barra de avance. Dice <strong>«No cierres esta
+      ventana»</strong>: esperá, son unos segundos.</li>
+    <li><strong>«Transcribiendo el audio…»</strong>: el mensaje ya está guardado y falta el texto. Muestra cómo
+      va cada parte. Si no querés esperar, tocá <span class="ui">No esperar</span>: la transcripción sigue
+      igual y aparece en el panel un rato después.</li>
+    <li><strong>«¡Listo!»</strong>: la ventana se cierra sola y el panel de Gmail se actualiza con tu
+      mensaje. Si la ventana no se cierra, dice <strong>«Ya podés cerrar esta ventana»</strong>: cerrala vos.</li>
+  </ol>
+  <div class="ojo"><p><strong>Si cerrás el grabador sin tocar «Listo»</strong>, lo que grabaste no se pierde,
+  pero el mensaje queda <strong>sin terminar</strong>: no aparece para responder. Volvé a tocar
+  <span class="ui lleno">Grabar audio</span>, vas a ver las partes grabadas y tocá
+  <span class="ui lleno">Listo, volver a Gmail</span>. Si intentás cerrar la ventana mientras grabás o
+  guardás, el navegador te pregunta si querés salir: elegí quedarte.</p></div>
+
+  <h3>4.6 Límites</h3>
+  <ul>
+    <li>Hasta <strong>10 minutos</strong> por mensaje, sumando todas las partes. El grabador te dice cuánto te
+      queda.</li>
+    <li>Hasta <strong>5 partes</strong> por mensaje.</li>
+    <li>Cada grabación tiene que durar al menos medio segundo.</li>
+    <li>Un mensaje grabado <strong>espera 2 horas</strong> a que lo uses. Después se borra solo.</li>
+    <li>Cada mensaje grabado <strong>se usa una vez</strong>: cuando creás el borrador, deja de estar en el
+      panel. Para mandárselo a otra persona, agregala como destinataria antes de enviar o reenviá el correo.</li>
+  </ul>
+
+  <!-- ============================================================ -->
+  <h2 id="caminos"><span class="numero">5.</span>Dos caminos para mandar el audio</h2>
+  <p>Podés grabar y mandar el audio desde dos lugares de Gmail. Los dos usan el mismo grabador; cambia dónde
+  está el botón y cómo queda el correo.</p>
+  <div class="tabla"><table class="comparar">
+    <tr><th></th><th>A. Panel de la derecha</th><th>B. Ventana de respuesta</th></tr>
+    <tr><td>Dónde está el micrófono</td><td>En la barra de la derecha de Gmail</td><td>En la barra de abajo de la ventana donde escribís</td></tr>
+    <tr><td>A qué mensaje responde</td><td>Al correo que tenés abierto (el último del hilo)</td><td>Al que elijas: tocás «Responder» en ese</td></tr>
+    <tr><td>Mensaje anterior citado (los «…»)</td><td>No</td><td>Sí, lo pone Gmail</td></tr>
+    <tr><td>Desde qué dirección sale</td><td>Tu dirección predeterminada (la podés cambiar en el borrador)</td><td>La que elijas en «De», incluidos tus alias</td></tr>
+    <tr><td>Dónde queda el audio</td><td>El borrador se arma con el audio; podés escribir arriba</td><td>Donde esté el cursor, entre lo que escribas</td></tr>
+    <tr><td>Cómo va el audio</td><td>Archivo adjunto o enlace de Drive: elegís vos</td><td>Siempre enlace de Drive</td></tr>
+    <tr><td>Correo nuevo</td><td>Sí</td><td>Sí, desde «Redactar»</td></tr>
+  </table></div>
+  <div class="tip"><p><strong>¿Cuál uso?</strong> Para contestar rápido el último correo, el <strong>panel de la
+  derecha</strong> (camino A). Si necesitás responder a un mensaje viejo del hilo, que vaya la cita, usar un
+  alias o escribir texto alrededor del audio, la <strong>ventana de respuesta</strong> (camino B).</p></div>
+
+  <!-- ============================================================ -->
+  <h2 id="panel"><span class="numero">6.</span>Camino A: desde el panel de la derecha</h2>
+  <h3>6.1 Responder un correo</h3>
+  <ol class="pasos">
+    <li><strong>Abrí el correo que querés responder</strong>
+      <p>Y tocá el <strong>micrófono</strong> <svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg> de la
+      barra de la derecha. El panel dice <strong>«Respondé con un audio»</strong> y muestra el remitente y el
+      asunto del correo abierto.</p></li>
+    <li><strong>Tocá «Grabar audio» y grabá</strong>
+      <p>Como se explica en <a href="#grabador">El grabador, botón por botón</a>. Terminá con
+      <span class="ui lleno">Listo</span>.</p></li>
+    <li><strong>Mirá el panel: tu audio está listo</strong>
+      <p>Cuando se cierra el grabador, el panel cambia a <strong>«Tu audio está listo»</strong> (o «Tu mensaje
+      de voz está listo», si tiene varias partes). Si sigue igual, tocá <span class="ui">Actualizar</span>.</p>
+      <figure class="mock">
+        <div class="pantalla tarjeta-panel" aria-hidden="true">
+          <div class="encabezado"><span class="avatar"><svg class="ic"><use href="#i-mic"/></svg></span>
+            <div><strong>Mensajes de voz</strong><div class="chico">Tu mensaje de voz está listo</div></div></div>
+          <div class="seccion"><div class="chico">Audio listo</div><strong>1:47</strong> · 2 partes · MP3 · 856 KB
+            <div class="chico">Se descarta solo en 1 h 58 min si no lo usás.</div></div>
+          <div class="seccion"><div class="cabecera">Transcripción por parte</div>
+            <div class="chico">Parte 1 · 0:42</div>Resumen: pide cambiar la fecha del parcial.
+            <div class="chico">Parte 2 · 1:05</div>Resumen: confirma el aula del jueves.
+            <div class="interruptor"><span>Incluir transcripción y resumen en el correo</span><span class="palanca"></span></div></div>
+          <div class="seccion"><div class="cabecera">Cómo va el audio</div>
+            <div class="opcion"><span class="radio"></span>Archivo adjunto</div>
+            <div class="opcion"><span class="radio si"></span>Enlace de Drive</div></div>
+          <div class="seccion"><div class="chico">Correo abierto</div><strong>Ana Pérez</strong><div class="chico">Consulta por el parcial</div>
+            <div class="botones"><span class="ui lleno">Responder</span><span class="ui">Responder a todos</span></div></div>
+          <div class="seccion"><div class="botones"><span class="ui">Correo nuevo</span><span class="ui">Descartar audio</span></div></div>
+        </div>
+        <figcaption>Esquema del panel con el mensaje listo (los nombres son de ejemplo).</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Audio listo</strong>: duración total, cantidad de partes, tamaño y cuánto tiempo te queda para
+          usarlo.</li>
+        <li><strong>Transcripción</strong>: el resumen y el texto de cada parte. Si dice
+          <q>Transcribiendo…</q>, esperá unos segundos y tocá <span class="ui">Actualizar</span>.</li>
+        <li><strong>Incluir transcripción y resumen en el correo</strong>: si lo apagás, el correo va solo con el
+          audio. Se elige por cada mensaje.</li>
+        <li><strong>Cómo va el audio</strong>: <strong>Archivo adjunto</strong> o <strong>Enlace de Drive</strong>
+          (ver <a href="#drive">Adjunto o enlace de Drive</a>). Se acuerda de tu elección para la próxima.</li>
+      </ul></li>
+    <li><strong>Tocá «Responder» o «Responder a todos»</strong>
+      <p>Se abre el borrador de la respuesta con el audio y la transcripción. Puede tardar unos segundos,
+      sobre todo con Drive.</p></li>
+    <li><strong>Revisá y enviá</strong>
+      <p>Revisá los destinatarios y el texto (ver <a href="#revisar">Antes de enviar</a>) y tocá
+      <span class="ui lleno">Enviar</span>.</p></li>
+  </ol>
+
+  <h3>6.2 Un correo nuevo</h3>
+  <p>Sin abrir ningún correo (por ejemplo, desde la bandeja de entrada), tocá el micrófono de la derecha. El panel
+  dice <strong>«Grabá y enviá audios por correo»</strong>. Grabá y, con el audio listo, tocá
+  <span class="ui lleno">Crear correo con el audio</span>. Se abre un borrador nuevo con el asunto
+  <strong>«Mensaje de voz»</strong>: completá <strong>Para</strong>, cambiá el asunto si querés y enviá.</p>
+  <p>Si tenés un correo abierto pero querés mandar el audio a otra persona, usá
+  <span class="ui">Correo nuevo</span>.</p>
+
+  <h3>6.3 Descartar un audio</h3>
+  <p>Si no lo vas a usar, tocá <span class="ui">Descartar audio</span> y confirmá con
+  <span class="ui lleno">Descartar</span>. No se puede recuperar. Si no hacés nada, igual se borra solo a las 2
+  horas.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="ventana"><span class="numero">7.</span>Camino B: desde la ventana de respuesta</h2>
+  <p>Sirve para responder a <strong>cualquier mensaje del hilo</strong>, con el <strong>mensaje anterior
+  citado</strong> y desde el <strong>alias</strong> que elijas. El audio va siempre como <strong>enlace de
+  Drive</strong>: desde esta ventana, Gmail no deja agregar archivos adjuntos.</p>
+  <ol class="pasos">
+    <li><strong>Tocá «Responder» en el mensaje que quieras</strong>
+      <p>Como siempre en Gmail: la flecha <svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg> de ese
+      mensaje, o los tres puntos <svg class="ic" aria-hidden="true"><use href="#i-more"/></svg> ›
+      <strong>Responder a todos</strong>. Gmail abre la ventana de respuesta con la cita y el remitente
+      correctos. Para un correo nuevo, tocá <strong>Redactar</strong>.</p></li>
+    <li><strong>Si tenés alias, elegí desde cuál responder</strong>
+      <p>Arriba de la ventana, en <strong>De</strong>, tocá tu dirección y elegí otra. Si no tenés alias, no
+      aparece: salteá este paso (más abajo se explica <a href="#alias">qué es un alias</a>).</p></li>
+    <li><strong>Hacé clic donde quieras el audio</strong>
+      <p>El mensaje se inserta <strong>donde está el cursor</strong>. Lo normal es arriba de todo, antes de la
+      cita. Podés escribir algo antes, por ejemplo «Hola, Ana:».</p></li>
+    <li><strong>Tocá el micrófono de la barra de abajo</strong>
+      <p>En la barra de abajo de la ventana de respuesta, junto a <span class="ui lleno">Enviar</span> y los
+      íconos de formato, adjuntar y emojis, está el ícono del <strong>micrófono</strong>: es Mensajes de
+      voz. Si la ventana es angosta, puede estar dentro de <strong>Más opciones</strong>
+      <svg class="ic" aria-hidden="true"><use href="#i-more"/></svg>.</p>
+      <figure class="mock">
+        <div class="pantalla redactar" aria-hidden="true">
+          <div class="fila"><span class="gris">De</span> vos@fi.uba.ar ▾</div>
+          <div class="fila"><span class="gris">Para</span> Ana Pérez</div>
+          <div class="texto">Hola, Ana:<br><span class="cursor"></span><br><span class="recorte">···</span></div>
+          <div class="herramientas"><span class="ui lleno">Enviar</span><span class="punto-gris"></span><span class="punto-gris"></span>
+            <span class="punto-gris"></span><span class="punto-gris"></span><span class="marcado"><svg class="ic"><use href="#i-mic"/></svg></span>
+            <span class="punto-gris"></span><svg class="ic"><use href="#i-more"/></svg></div>
+        </div>
+        <figcaption>Esquema de la ventana de respuesta. El micrófono resaltado es Mensajes de voz; los «···» son el
+        mensaje anterior citado, que Gmail esconde hasta que lo tocás.</figcaption>
+      </figure></li>
+    <li><strong>Tocá «Grabar audio», grabá y tocá «Listo»</strong>
+      <p>Se abre una tarjeta: <strong>«Grabá un mensaje de voz para este correo»</strong>. El grabador es el
+      mismo de siempre. Al cerrarse, la tarjeta muestra <strong>«Tu audio está listo»</strong> con la
+      transcripción.</p></li>
+    <li><strong>Tocá «Insertar en el correo»</strong>
+      <p>La tarjeta se cierra y el mensaje aparece en el correo, donde estaba el cursor: un recuadro por parte,
+      con su enlace <strong>Escuchar en Drive</strong> y su transcripción. Revisalo y tocá
+      <span class="ui lleno">Enviar</span>.</p></li>
+  </ol>
+  <h3>Si el mensaje no aparece en el correo</h3>
+  <p>Volvé a tocar el micrófono de la barra de abajo. La tarjeta dice <strong>«Tu último mensaje de voz se
+  insertó en un correo hace N min»</strong> y ofrece dos botones:</p>
+  <ul>
+    <li><span class="ui">Insertar de nuevo</span>: lo vuelve a poner en el correo que estás escribiendo.
+      Queda guardado <strong>2 horas</strong> para esto. No guarda los audios de nuevo en Drive: usa los mismos
+      enlaces.</li>
+    <li><span class="ui lleno">Grabar otro</span>: para grabar un mensaje nuevo.</li>
+  </ul>
+  <h3 id="alias">¿Qué es un alias?</h3>
+  <p>Un alias es <strong>otra dirección desde la que podés enviar</strong> con tu misma cuenta, por ejemplo la
+  dirección de un área o de una materia. Se configura en Gmail, en <strong>Configuración</strong> › <strong>Ver
+  toda la configuración</strong> › <strong>Cuentas</strong> › <strong>Enviar como</strong>. Si ahí aparece una
+  sola dirección, no tenés alias y no tenés que hacer nada. Si tenés, el camino B respeta el que elijas en
+  <strong>De</strong>.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="drive"><span class="numero">8.</span>Adjunto o enlace de Drive</h2>
+  <p>En el panel de la derecha, en <strong>Cómo va el audio</strong>, elegís cómo viaja el audio. La primera vez
+  viene elegido <strong>Enlace de Drive</strong>; tu elección se recuerda.</p>
+  <div class="tabla"><table class="comparar">
+    <tr><th></th><th>Archivo adjunto</th><th>Enlace de Drive</th></tr>
+    <tr><td>Qué recibe la otra persona</td><td>Un archivo MP3 dentro del correo</td><td>Un enlace <q>Escuchar en Drive</q> al lado de cada parte</td></tr>
+    <tr><td>Cómo lo escucha</td><td>Desde Gmail, el celular o cualquier computadora</td><td>Toca el enlace y se abre en el navegador. No necesita cuenta de Google</td></tr>
+    <tr><td>Dónde queda tu copia</td><td>Solo en el correo</td><td>En tu Drive, carpeta «Mensajes de voz»</td></tr>
+    <tr><td>Ocupa espacio de tu Drive</td><td>No</td><td>Sí (poco: unos 0,5 MB por minuto)</td></tr>
+    <tr><td>Desde la ventana de respuesta</td><td>No se puede</td><td>Sí</td></tr>
+    <tr><td>Necesita el permiso de Drive</td><td>No</td><td>Sí</td></tr>
+  </table></div>
+  <h3>Dónde quedan los audios en Drive</h3>
+  <ul>
+    <li>En <strong>Mi unidad</strong> › carpeta <strong>«Mensajes de voz»</strong>. La crea el complemento la
+      primera vez.</li>
+    <li>Cada parte es un MP3 con el asunto del correo en el nombre, por ejemplo
+      <strong>«Mensaje de voz - Consulta por el parcial - 2026-12-01 15.09 - Parte 1.mp3»</strong>. Desde la
+      ventana de respuesta el asunto no está disponible, así que el nombre lleva solo la fecha y la hora.</li>
+    <li>Quedan compartidos para que <strong>cualquier persona que tenga el enlace</strong> los pueda escuchar
+      (no modificar). Nadie los encuentra si no tiene el enlace.</li>
+    <li><strong>Quedan ahí hasta que los borres.</strong> Si borrás uno, el enlace de los correos que ya
+      mandaste deja de funcionar.</li>
+  </ul>
+  <div class="ojo"><p>Si tu organización no deja compartir archivos con cualquiera, el borrador empieza con un
+  recuadro amarillo que dice <q>Aviso para vos (borralo antes de enviar)</q> y explica quién puede
+  escucharlos. <strong>Borrá ese recuadro antes de enviar</strong>: es solo para vos.</p></div>
+  <h3 id="permiso-drive">Si falta el permiso de Drive</h3>
+  <p>Si al autorizar no quedó tildado el permiso de Drive, el panel muestra un candado
+  <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> con <q>Para guardar los audios en tu Drive, el
+  complemento necesita tu permiso</q>. Tocá <span class="ui lleno">Dar permiso de Drive</span>, aceptá el
+  permiso en la ventanita y cerrala. Si en vez del botón dice <q>Recargá Gmail y aceptá el permiso de
+  Drive</q>, recargá Gmail (<kbd>F5</kbd>) y aceptalo. Si preferís no darlo, elegí <strong>Archivo
+  adjunto</strong>.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="transcripcion"><span class="numero">9.</span>Transcripción y resumen</h2>
+  <p>Cada parte se transcribe sola con Gemini, la inteligencia artificial de Google, y se le hace un resumen
+  corto. Pasa mientras termina el grabador y suele tardar unos segundos (un poco más si el audio es
+  largo).</p>
+  <div class="tabla"><table>
+    <tr><th>Lo que dice el panel</th><th>Qué significa</th></tr>
+    <tr><td><q>Resumen: …</q> y el texto</td><td>Está lista. Se incluye en el correo salvo que apagues el interruptor.</td></tr>
+    <tr><td><q>Transcribiendo…</q></td><td>Todavía no terminó. Tocá «Actualizar» en unos segundos. Si creás el borrador antes, va sin ese texto.</td></tr>
+    <tr><td><q>No se detectó voz para transcribir.</q></td><td>No se oyó a nadie hablar. Escuchá el audio: quizás el micrófono estaba silenciado.</td></tr>
+    <tr><td><q>Se alcanzó el límite de transcripciones por ahora. El audio va igual.</q></td><td>Se usó el cupo gratuito de Gemini. El audio va sin texto; más tarde vuelve a andar.</td></tr>
+    <tr><td><q>No se pudo transcribir. El audio va igual.</q></td><td>Falló Gemini. El audio va sin texto.</td></tr>
+  </table></div>
+  <p>En el correo, cada parte va en un recuadro con su resumen y su texto, y al final una línea que avisa
+  <q>Transcripción y resumen automáticos: pueden contener errores.</q> <strong>Leela antes de enviar:</strong>
+  se puede equivocar con nombres, siglas y números.</p>
+  <div class="ojo">
+    <p><strong>Importante sobre la privacidad.</strong> La transcripción usa el nivel gratuito de Gemini. En ese
+    nivel, Google puede usar lo que recibe para mejorar sus productos, y puede revisarlo una persona.
+    <strong>No grabes información sensible o confidencial ni datos personales de otras personas</strong> (por
+    ejemplo, números de documento, notas o temas de salud). Si en un correo no querés la transcripción, apagá
+    <strong>Incluir transcripción y resumen en el correo</strong> en el panel: el audio va igual. Más detalles
+    en la <a href="privacidad.html">política de privacidad</a>.</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2 id="revisar"><span class="numero">10.</span>Antes de enviar: revisar y editar</h2>
+  <p>El borrador es un correo común: podés cambiar todo antes de enviarlo.</p>
+  <figure class="mock">
+    <div class="pantalla correo" aria-hidden="true">
+      <div>Te envío un mensaje de voz (1:47).</div>
+      <div class="bloque"><b class="titulo">Parte 1 · 0:42</b> <span class="gris">·</span> <span class="enlace">Escuchar en Drive</span>
+        <div><b>Resumen:</b> pide cambiar la fecha del parcial.</div>
+        <div class="trans">Hola, Ana. Te cuento lo del parcial: …</div></div>
+      <div class="bloque"><b class="titulo">Parte 2 · 1:05</b> <span class="gris">·</span> <span class="enlace">Escuchar en Drive</span>
+        <div><b>Resumen:</b> confirma el aula del jueves.</div>
+        <div class="trans">Y otra cosa: el jueves estamos en …</div></div>
+      <div class="pie">Transcripción y resumen automáticos: pueden contener errores.</div>
+    </div>
+    <figcaption>Cómo se ve el correo, con enlaces de Drive. Con archivo adjunto, en lugar del enlace va el nombre
+    del archivo y el MP3 aparece abajo, como cualquier adjunto.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Revisá los destinatarios</strong> (<strong>Para</strong>, <strong>CC</strong>) y el
+      <strong>asunto</strong>.</li>
+    <li><strong>Corregí la transcripción</strong> si tiene errores: es texto común, se edita como cualquier
+      correo. También podés borrarla entera.</li>
+    <li><strong>Escribí lo que quieras</strong> arriba, abajo o entre las partes: entre recuadro y recuadro hay
+      un renglón vacío para eso.</li>
+    <li><strong>Para mover una parte</strong>, seleccioná su recuadro (desde el renglón vacío de arriba hasta
+      el de abajo), cortalo con <kbd>Ctrl</kbd> + <kbd>X</kbd>, hacé clic donde lo quieras y pegalo con
+      <kbd>Ctrl</kbd> + <kbd>V</kbd>. En Mac, <kbd>⌘</kbd> en lugar de <kbd>Ctrl</kbd>.</li>
+    <li><strong>Borrá el recuadro amarillo</strong> <q>Aviso para vos…</q> si aparece.</li>
+    <li>Si querés, escuchá el audio antes: tocá el enlace o el adjunto.</li>
+  </ul>
+  <p>Cuando esté todo bien, tocá <span class="ui lleno">Enviar</span>. Si no lo enviás, el borrador queda en
+  <strong>Borradores</strong>, como cualquier otro.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="probar"><span class="numero">11.</span>Probar el micrófono sin enviar nada</h2>
+  <ol>
+    <li>En el panel de la derecha, tocá los <strong>tres puntos</strong>
+      <svg class="ic" aria-hidden="true"><use href="#i-more"/></svg> de arriba a la derecha y elegí
+      <strong>Ayuda</strong>.</li>
+    <li>Tocá <span class="ui">Probar el micrófono</span>. Se abre el grabador en <strong>modo prueba</strong>:
+      graba y te deja escuchar (y hasta descargar el MP3), pero no se envía ni se guarda nada.</li>
+  </ol>
+  <p>Esa pantalla de ayuda también muestra, abajo de todo, la versión que tenés instalada (por ejemplo
+  <strong>«Mensajes de voz · versión 1.3.1 · copia personal»</strong>). Sirve si tenés que pedir ayuda.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="actualizar"><span class="numero">12.</span>Actualizar y desinstalar</h2>
+  <p><strong>Casi todas las mejoras llegan solas</strong>: no tenés que hacer nada. Solo hace falta reinstalar
+  cuando el panel lo pide con un aviso <strong>«Versión nueva: Hay una versión nueva del complemento»</strong> y
+  el botón <span class="ui">Cómo actualizar</span>.</p>
+  <h3>Para actualizar</h3>
+  <ol class="pasos">
+    <li><strong>Desinstalá la versión anterior</strong>
+      <p>Entrá a <a href="https://script.google.com/home">script.google.com</a>, abrí tu copia
+      («Copia de Mensajes de voz») y tocá <strong>Implementar</strong> › <strong>Implementaciones de
+      prueba</strong> › <span class="ui">Desinstalar</span> › <strong>Listo</strong>.</p></li>
+    <li><strong>Instalá la nueva</strong>
+      <p>Repetí <a href="#instalar">los pasos de instalación</a> desde el principio: hacés una copia nueva del
+      complemento, la instalás y la autorizás.</p></li>
+    <li><strong>Borrá la copia vieja (opcional)</strong>
+      <p>En <a href="https://script.google.com/home">script.google.com</a>, en la fila de la copia vieja, tocá
+      los tres puntos <svg class="ic" aria-hidden="true"><use href="#i-more"/></svg> › <strong>Quitar</strong>.
+      Fijate bien cuál borrás: la nueva es la más reciente.</p></li>
+  </ol>
+  <div class="nota"><p><strong>¿Instalaste antes del 24 de noviembre de 2026?</strong> Tu copia no tiene el ícono
+  en la ventana de respuesta (el <a href="#ventana">camino B</a>). Para tenerlo, actualizá como se explica
+  arriba.</p></div>
+  <h3>Para desinstalarlo del todo</h3>
+  <p>Hacé solo el paso 1 (y, si querés, el 3). Los audios que guardaste en Drive quedan en tu carpeta
+  «Mensajes de voz» hasta que los borres. Para quitarle también los permisos: en tu cuenta de Google, entrá a
+  <a href="https://myaccount.google.com/connections">Apps y servicios de terceros</a>, elegí
+  <strong>Copia de Mensajes de voz</strong> y quitale el acceso.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="problemas"><span class="numero">13.</span>Si algo no funciona</h2>
+  <p>Buscá el mensaje que te aparece (con <kbd>Ctrl</kbd> + <kbd>F</kbd> podés buscar una palabra en esta
+  página). Casi todo se arregla con lo que dice la segunda columna.</p>
+
+  <h3 id="p-instalar">Al instalar</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td>El enlace dice que necesitás acceso o permiso</td><td>Estás con otra cuenta. Cambiala arriba a la derecha o usá una ventana de incógnito solo con tu cuenta. Si ya estás con la correcta, avisá.</td></tr>
+    <tr><td>No encuentro «Hacer una copia»</td><td>No está en la pantalla del código. Tocá la «i», el primer ícono de la barra de la izquierda. «Hacer una copia» es el primero de los tres íconos de arriba a la derecha (dos hojas superpuestas).</td></tr>
+    <tr><td>En el menú «Implementar» no está «Implementaciones de prueba», o no me deja instalar</td><td>Estás en el original, no en tu copia. Arriba tiene que decir «Copia de Mensajes de voz». Volvé al paso 3.</td></tr>
+    <tr><td>«Google no verificó esta app»</td><td>Es normal: es tu copia. Tocá «Configuración avanzada» y después «Ir a Copia de Mensajes de voz (no seguro)».</td></tr>
+    <tr><td>Dice que la app está bloqueada por tu organización</td><td>La organización de tu cuenta no deja usar apps propias. Avisá con una captura.</td></tr>
+    <tr><td>No aparece el micrófono a la derecha de Gmail</td><td>Recargá Gmail (<kbd>F5</kbd>). Si la barra de la derecha está oculta, tocá la flechita de abajo a la derecha. Si sigue sin aparecer, revisá el paso 5 («Instalar») y que Gmail esté abierto con la misma cuenta.</td></tr>
+    <tr><td>Hice la copia con la cuenta equivocada</td><td>Desinstalala y quitala desde script.google.com con esa cuenta (ver <a href="#actualizar">desinstalar</a>) y repetí la instalación con la correcta.</td></tr>
+  </table></div>
+
+  <h3 id="p-panel">Al abrir el panel</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué dice</th><th>Qué hacer</th></tr>
+    <tr><td><q>Mensajes de voz es solo para cuentas @fi.uba.ar (estás usando …)</q></td><td>Gmail está abierto con una cuenta no habilitada. Usá tu cuenta @fi.uba.ar o pedí que habiliten esa (escribí a <a href="mailto:afazzito@fi.uba.ar">afazzito@fi.uba.ar</a>).</td></tr>
+    <tr><td><q>No se pudo comprobar tu cuenta. Recargá Gmail y volvé a intentarlo.</q></td><td>Recargá Gmail (<kbd>F5</kbd>) y tocá de nuevo el micrófono.</td></tr>
+    <tr><td><q>Falta autorizar el complemento para comprobar tu cuenta</q></td><td>Recargá Gmail y volvé a abrirlo. Si sigue, desinstalalo y volvé a instalarlo.</td></tr>
+    <tr><td><q>No se pudo conectar con el servicio de Mensajes de voz</q> o <q>No se pudo comprobar tu cuenta en este momento</q></td><td>Problema pasajero. Esperá unos minutos y tocá «Reintentar».</td></tr>
+    <tr><td><q>El servicio está ocupado</q></td><td>Volvé a intentarlo en unos segundos.</td></tr>
+    <tr><td><q>Falta configurar el complemento</q> o <q>Esta copia del complemento está incompleta</q></td><td>Tu copia quedó mal. Desinstalala y volvé a instalarla con una copia nueva.</td></tr>
+    <tr><td><q>Tu copia de Mensajes de voz es de una versión anterior y ya no funciona</q></td><td>Tocá «Cómo actualizar» y seguí <a href="#actualizar">los pasos para actualizar</a>.</td></tr>
+    <tr><td><q>Empezaste demasiados mensajes en poco tiempo</q></td><td>Hay un límite por hora. Esperá unos minutos.</td></tr>
+  </table></div>
+
+  <h3 id="p-grabar">Al grabar</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa o qué dice</th><th>Qué hacer</th></tr>
+    <tr><td>Toco «Grabar audio» y no se abre nada</td><td>El navegador bloqueó la ventana. Mirá la barra de direcciones: tocá el ícono de ventana bloqueada › «Permitir siempre…» › «Listo», y volvé a tocar «Grabar audio».</td></tr>
+    <tr><td><q>El navegador bloqueó el micrófono</q></td><td>Seguí los pasos que muestra: tocá el ícono a la izquierda de la dirección (un candado o unos controles), activá «Micrófono» y tocá «Reintentar». Si ya está permitido y sigue igual, mirá la fila siguiente.</td></tr>
+    <tr><td>Sigue bloqueado aunque el navegador lo permite</td><td>Lo bloquea la computadora. En Windows: <strong>Configuración › Privacidad y seguridad › Micrófono</strong>, activá el acceso al micrófono y el de las aplicaciones de escritorio. En Mac: <strong>Configuración del Sistema › Privacidad y seguridad › Micrófono</strong>, activá tu navegador.</td></tr>
+    <tr><td><q>No encontramos un micrófono</q></td><td>Conectá un micrófono o unos auriculares con micrófono y tocá «Reintentar».</td></tr>
+    <tr><td><q>No se pudo usar el micrófono</q></td><td>Lo está usando otra aplicación. Cerrá Meet, Zoom, Teams o similares y reintentá.</td></tr>
+    <tr><td><q>No se escucha nada. Revisá que el micrófono no esté silenciado.</q></td><td>Revisá la tecla de silencio del micrófono, el interruptor de los auriculares o, si tenés varios, elegí otro en la lista «Micrófono».</td></tr>
+    <tr><td><q>La grabación fue demasiado corta</q></td><td>Grabá al menos medio segundo.</td></tr>
+    <tr><td><q>Se desconectó el micrófono: se guardó lo grabado hasta ese momento.</q></td><td>Se desenchufó o se apagó. Escuchá lo grabado y decidí si lo usás o grabás de nuevo.</td></tr>
+    <tr><td><q>Este navegador no puede grabar</q></td><td>Abrí Gmail con Chrome, Edge, Firefox o Safari actualizados.</td></tr>
+    <tr><td><q>No se pudo conectar</q></td><td>Revisá tu conexión a internet y tocá «Reintentar».</td></tr>
+    <tr><td><q>No se pudo guardar el audio</q>, con <q>Parece un problema de conexión. Tu grabación sigue acá</q></td><td>No se perdió nada: tocá «Reintentar» cuando vuelva la conexión.</td></tr>
+    <tr><td><q>El audio es demasiado largo para enviarlo</q></td><td>Grabalo más corto, o en partes.</td></tr>
+    <tr><td><q>Llegaste al máximo de 5 partes</q> o <q>Ya usaste todo el tiempo del mensaje</q></td><td>Tocá «Listo» para usar lo grabado.</td></tr>
+    <tr><td><q>Este enlace ya no sirve</q>, <q>Este enlace venció</q> o <q>Ya grabaste un audio con este enlace</q></td><td>Cerrá el grabador, volvé a Gmail y tocá «Grabar audio» de nuevo.</td></tr>
+    <tr><td><q>El grabador está abierto en otra ventana</q></td><td>Ya lo tenés abierto en otra ventana: seguí ahí y cerrá esta.</td></tr>
+    <tr><td><q>El grabador se está actualizando</q></td><td>Cerrá la ventana y volvé a tocar «Grabar audio» en unos minutos.</td></tr>
+    <tr><td><q>Hay que actualizar el grabador</q> o <q>Algo salió mal al abrir el grabador</q></td><td>Recargá la ventana. Si vuelve a pasar, avisá.</td></tr>
+  </table></div>
+
+  <h3 id="p-despues">Después de grabar</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa o qué dice</th><th>Qué hacer</th></tr>
+    <tr><td>Grabé pero el panel no muestra el audio</td><td>Tocá «Actualizar» en el panel, o cerrá la ventana del grabador si quedó abierta.</td></tr>
+    <tr><td>El panel dice <q>Mensaje sin terminar</q></td><td>Cerraste el grabador sin «Listo». Tocá «Grabar audio» y después «Listo, volver a Gmail».</td></tr>
+    <tr><td>El panel dice <q>Grabador abierto</q> pero lo cerré</td><td>Tocá «Actualizar».</td></tr>
+    <tr><td><q>Ya no hay un audio listo (se usó, se descartó o venció)</q></td><td>Ese audio ya se usó en otro borrador, lo descartaste o pasaron más de 2 horas. Grabá uno nuevo. Si ya se usó, buscalo en Borradores.</td></tr>
+    <tr><td><q>El audio ya no está disponible porque pasó demasiado tiempo</q> o <q>El audio llegó incompleto</q></td><td>Descartalo y grabalo de nuevo.</td></tr>
+    <tr><td><q>Abrí el correo que querés responder y volvé a intentarlo.</q></td><td>Abrí el correo antes de tocar «Responder», o usá «Correo nuevo».</td></tr>
+    <tr><td><q>No se pudo crear el borrador</q></td><td>Volvé a intentarlo. Si sigue, recargá Gmail: el audio sigue listo.</td></tr>
+  </table></div>
+
+  <h3 id="p-drive">Con Drive</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa o qué dice</th><th>Qué hacer</th></tr>
+    <tr><td><q>Falta darle permiso de Drive al complemento</q></td><td>Con «Enlace de Drive» elegido, tocá «Dar permiso de Drive», aceptá y cerrá la ventanita (ver <a href="#permiso-drive">permiso de Drive</a>). O elegí «Archivo adjunto».</td></tr>
+    <tr><td><q>No se pudo guardar el audio en tu Drive</q></td><td>Volvé a intentarlo. Si sigue, elegí «Archivo adjunto». Revisá que tu Drive tenga espacio.</td></tr>
+    <tr><td><q>No se pudo armar el correo con enlaces de Drive</q></td><td>Elegí «Archivo adjunto» en el panel y volvé a intentarlo.</td></tr>
+    <tr><td>El borrador empieza con <q>Aviso para vos (borralo antes de enviar)</q></td><td>Los audios quedaron más restringidos de lo normal. Leelo, compartí los audios desde Drive si hace falta y borrá el recuadro antes de enviar.</td></tr>
+    <tr><td>La otra persona no puede abrir el enlace</td><td>En Drive, abrí la carpeta «Mensajes de voz», clic derecho en el audio › <strong>Compartir</strong> › en «Acceso general» elegí <strong>Cualquier persona que tenga el vínculo</strong>.</td></tr>
+  </table></div>
+
+  <h3 id="p-ventana">En la ventana de respuesta</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué pasa o qué dice</th><th>Qué hacer</th></tr>
+    <tr><td>No está el micrófono en la barra de abajo</td><td>Buscalo en «Más opciones» (los tres puntos). Si no está, tu copia es anterior al 24/11/2026: <a href="#actualizar">actualizala</a>.</td></tr>
+    <tr><td>Toqué «Insertar en el correo» y no apareció nada</td><td>Volvé a tocar el micrófono de abajo y tocá «Insertar de nuevo».</td></tr>
+    <tr><td><q>Ese mensaje ya se insertó en un correo.</q></td><td>Ya lo pusiste en un correo. Para ponerlo en este, usá «Insertar de nuevo».</td></tr>
+    <tr><td><q>Ya no está guardado: se guarda 2 horas después de insertarlo.</q></td><td>Pasaron más de 2 horas. Grabá otro mensaje.</td></tr>
+    <tr><td><q>No se pudo insertar el mensaje de voz</q></td><td>Volvé a intentarlo. Si sigue, recargá Gmail.</td></tr>
+    <tr><td>La tarjeta se cerró sola al insertar</td><td>Es normal: Gmail la cierra después de insertar.</td></tr>
+  </table></div>
+
+  <!-- ============================================================ -->
+  <h2 id="preguntas"><span class="numero">14.</span>Preguntas frecuentes</h2>
+  <h3>¿Se manda algo sin que yo lo vea?</h3>
+  <p>No. El complemento solo crea borradores o inserta el mensaje en el correo que estás escribiendo. Siempre
+  enviás vos.</p>
+  <h3>¿Puede leer mis correos?</h3>
+  <p>No. Solo ve el remitente y el asunto del correo que tenés abierto, para mostrarlos en el panel y para el
+  nombre del archivo en Drive.</p>
+  <h3>¿Dónde quedan mis audios?</h3>
+  <p>Mientras esperan a que los uses, en un almacenamiento temporal del servicio, por 2 horas como máximo. Se
+  borran ahí apenas creás el borrador o tocás «Descartar audio». Después quedan solo en el correo (si van
+  adjuntos) o en tu Drive (si van con enlace).</p>
+  <h3>¿Quién puede escucharlos?</h3>
+  <p>Adjuntos: quien reciba el correo. Con enlace de Drive: cualquiera que tenga el enlace. Si reenvían tu
+  correo, el enlace viaja con él.</p>
+  <h3>¿Puedo mandar el mismo audio a varias personas?</h3>
+  <p>Sí: agregalas como destinatarias antes de enviar, o reenviá el correo después. Lo que no se puede es usar
+  el mismo mensaje grabado para crear dos borradores distintos.</p>
+  <h3>¿Puedo corregir la transcripción?</h3>
+  <p>Sí, en el borrador, antes de enviar: es texto común.</p>
+  <h3>Cerré el grabador sin querer, ¿perdí lo grabado?</h3>
+  <p>No, si las partes ya estaban guardadas (después de «Otra parte»). Tocá de nuevo «Grabar audio»: aparecen
+  ahí. Lo que estabas grabando o escuchando sin guardar sí se pierde.</p>
+  <h3>¿Cuánto tarda?</h3>
+  <p>Guardar lleva unos segundos. La transcripción, unos segundos más (un poco más si el audio es largo).
+  Crear el borrador con Drive tarda un poco más que con adjunto, porque sube los audios a tu Drive.</p>
+  <h3>¿Funciona en el celular?</h3>
+  <p>Está pensado para Gmail en la computadora. En el celular no está probado.</p>
+  <h3>¿Puedo usarlo con mi cuenta de Gmail personal?</h3>
+  <p>Solo si la habilitan. Escribí a <a href="mailto:afazzito@fi.uba.ar">afazzito@fi.uba.ar</a> con la
+  dirección. Las cuentas @fi.uba.ar ya están habilitadas.</p>
+  <h3>¿Cómo se lo paso a otra persona?</h3>
+  <p>Mandale el enlace de esta guía. Cada persona hace su propia copia: no se comparte la tuya.</p>
+  <h3>¿Por qué Google dice que la app «no es segura» o «no está verificada»?</h3>
+  <p>Porque es una copia personal que hiciste vos, y Google no revisa esas copias. Los permisos que pide son
+  solo los de la tabla del <a href="#instalar">paso 7</a>.</p>
+
+  <!-- ============================================================ -->
+  <h2 id="palabras"><span class="numero">15.</span>Palabras que aparecen en la guía</h2>
+  <div class="tabla"><table>
+    <tr><th>Palabra</th><th>Qué es</th></tr>
+    <tr><td>Complemento</td><td>Una herramienta que se suma a Gmail. Mensajes de voz es uno.</td></tr>
+    <tr><td>Panel de la derecha (o panel lateral)</td><td>La columna que se abre al tocar el micrófono de la barra derecha de Gmail.</td></tr>
+    <tr><td>Ventana de respuesta</td><td>La ventana donde escribís un correo: la que se abre con «Responder» o «Redactar».</td></tr>
+    <tr><td>Grabador</td><td>La ventanita donde grabás, que se abre con «Grabar audio».</td></tr>
+    <tr><td>Mensaje y partes</td><td>Lo que grabás antes de tocar «Listo» es un mensaje. Puede tener hasta 5 partes.</td></tr>
+    <tr><td>Borrador</td><td>Un correo sin enviar. Queda en la carpeta «Borradores» de Gmail.</td></tr>
+    <tr><td>Copia</td><td>Tu propia versión del complemento, que hiciste al instalarlo. Está en script.google.com.</td></tr>
+    <tr><td>Apps Script</td><td>La herramienta de Google donde está el complemento (script.google.com).</td></tr>
+    <tr><td>Alias</td><td>Otra dirección desde la que podés enviar con tu misma cuenta.</td></tr>
+    <tr><td>Enlace de Drive</td><td>Un vínculo al audio guardado en tu Drive, en lugar del archivo adjunto.</td></tr>
+  </table></div>
+
+  <!-- ============================================================ -->
+  <h2 id="ayuda"><span class="numero">16.</span>Pedir ayuda</h2>
+  <p>Si nada de lo anterior lo resuelve, escribí a <a href="mailto:afazzito@fi.uba.ar">afazzito@fi.uba.ar</a>
+  y contá:</p>
+  <ul>
+    <li>Qué estabas haciendo y en qué paso.</li>
+    <li>El mensaje exacto que aparece, con el <strong>Detalle técnico</strong> si lo hay. Mejor todavía, una
+      captura de pantalla (<kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> en Windows;
+      <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd> en Mac).</li>
+    <li>Con qué cuenta y qué navegador.</li>
+    <li>La versión que tenés: panel › tres puntos › <strong>Ayuda</strong>, abajo de todo.</li>
+  </ul>
+
+  <nav><a href="instalar.html">Instalar</a><a href="ayuda.html">Ayuda breve</a><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones de uso</a></nav>
+</main>
+</body>
+</html>
